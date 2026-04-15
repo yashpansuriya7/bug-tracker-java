@@ -31,3 +31,6 @@ build/
 
 ### VS Code ###
 .vscode/
+
+## uploads ##
+.user_data.txt

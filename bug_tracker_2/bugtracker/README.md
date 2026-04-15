@@ -20,8 +20,8 @@ BugTrackPro is a Spring Boot bug tracking and developer task analytics system bu
 - Spring Security
 - Spring Data JPA / Hibernate
 - Thymeleaf
-- H2 (default local runtime)
-- MySQL (optional via profile)
+- MySQL (default local runtime)
+- H2 (tests / optional development fallback)
 - H2 for tests
 
 ## Default Demo Accounts
@@ -33,7 +33,7 @@ BugTrackPro is a Spring Boot bug tracking and developer task analytics system bu
 
 ## Run Locally
 
-1. Start the app with the default embedded H2 database:
+1. Start the app with the default local MySQL database:
 
 ```bash
 ./mvnw spring-boot:run
@@ -41,21 +41,21 @@ BugTrackPro is a Spring Boot bug tracking and developer task analytics system bu
 
 2. Open `http://localhost:8080`
 
-3. Optional: run against MySQL instead:
-   - Set `SPRING_PROFILES_ACTIVE=mysql`
-   - Optionally override:
+3. Default connection details:
+   - URL: `jdbc:mysql://localhost:3306/bugtracker?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata`
+   - Username: `root`
+   - Password: `root`
+   - Override with environment variables if your local setup is different:
      - `BUGTRACKER_DB_URL`
      - `BUGTRACKER_DB_USERNAME`
      - `BUGTRACKER_DB_PASSWORD`
-   - Then start the app with the same command
 
-PowerShell example for a remote MySQL server from this secondary system:
+PowerShell example with explicit local MySQL credentials:
 
 ```powershell
-$env:SPRING_PROFILES_ACTIVE="mysql"
-$env:BUGTRACKER_DB_URL="jdbc:mysql://<MYSQL_HOST>:3306/bugtracker?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata"
+$env:BUGTRACKER_DB_URL="jdbc:mysql://localhost:3306/bugtracker?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata"
 $env:BUGTRACKER_DB_USERNAME="root"
-$env:BUGTRACKER_DB_PASSWORD="<your-password>"
+$env:BUGTRACKER_DB_PASSWORD="root"
 mvn spring-boot:run
 ```
 
@@ -63,5 +63,5 @@ mvn spring-boot:run
 
 - Demo seed data is enabled by default through `app.seed-demo-data=true`.
 - File attachments are stored in the local `uploads/` folder.
-- Default local runtime uses in-memory H2, and the H2 console is available at `/h2-console`.
+- Default local runtime now uses MySQL, so data persists across app restarts as long as the MySQL server is running.
 - Tests use H2 and disable demo seed data automatically.

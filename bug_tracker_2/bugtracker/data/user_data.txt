@@ -1,7 +1,10 @@
 nigamdeveloper@bugtrackpro.local -> nigamnigam
 vinaydeveloper@bugtrackpro.local -> vinayvinay
+krishdeveloper
+yashdeveloper
 
 hardiktester@bugtrackpro.local -> hardikhardik
 ravitester@bugtrackpro.local -> raviravi
+tushartester
 
 manager@bugtrackpro.local 

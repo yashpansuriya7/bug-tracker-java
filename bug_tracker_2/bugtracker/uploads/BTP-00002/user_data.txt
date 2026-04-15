@@ -1,0 +1,12 @@
+Admin `admin@bugtrackpro.local` / `Admin@123`
+
+Project Manager `manager@bugtrackpro.local` / `Manager@123`
+
+Developer `developer@bugtrackpro.local` / `Developer@123`
+yashdeveloper@bugtrackpro.local / yashyash
+krishdeveloper@bugtrackpro.local / krishkrish
+
+Tester `tester@bugtrackpro.local` / `Tester@123`
+priyatester@bugtrackpro.local / priyapriya
+tushartester@bugtrackpro.local / tushartushar
+```
